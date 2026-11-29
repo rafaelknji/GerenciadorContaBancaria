@@ -1,7 +1,5 @@
 package app;
 
-import service.ContaService;
-import thread.Atendimento;
 import view.ContaGUI;
 import java.io.IOException;
 
@@ -11,33 +9,6 @@ public class Main {
 
         ContaGUI gui = new ContaGUI();
         gui.setVisible(true);
-
-        ContaService contaService = new ContaService();
-
-        Thread t1 = new Thread(new Atendimento(contaService, 12345, Atendimento.Operacao.CONSULTA_SALDO), "Atendimento-1");
-        Thread t2 = new Thread(new Atendimento(contaService, 1237, Atendimento.Operacao.DEPOSITO, 500.0), "Atendimento-2");
-        Thread t3 = new Thread(new Atendimento(contaService, 12346, Atendimento.Operacao.SAQUE, 200.0), "Atendimento-3");
-        Thread t4 = new Thread(new Atendimento(contaService, 12345, Atendimento.Operacao.CONSULTA_DADOS), "Atendimento-4");
-
-        System.out.println("=== Iniciando atendimentos ===");
-
-        t1.start();
-        t2.start();
-        t3.start();
-        t4.start();
-
-        try {
-            t1.join();
-            t2.join();
-            t3.join();
-            t4.join();
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            System.out.println("Thread principal interrompida enquanto aguardava os atendimentos.");
-        }
-
-        System.out.println("=== Todos os atendimentos foram concluídos! ===");
-
 
         /*ContaService contaService = new ContaService();
         List<ContaCorrente> contas = contaService.lerContas("conta.txt");
